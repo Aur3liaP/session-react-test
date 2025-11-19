@@ -1,7 +1,7 @@
 import type { MoviesType } from "../lib/mockMovies";
 import WatchListCard from "./WatchListCard";
 
-interface WatchlistPanelProps {
+type WatchlistPanelProps = {
   onClose: () => void;
   watchlist: MoviesType[];
   removeFromWatchlist: (movieId: number) => void;

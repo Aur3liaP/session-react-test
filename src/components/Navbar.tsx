@@ -1,7 +1,12 @@
 import { NavLinks } from "../lib/Navlinks";
 import Navlinks from "./Navlinks";
 
-export default function Navbar() {
+type NavbarProps = {
+  openWatchlist: () => void;
+watchlistCount : number
+}
+
+export default function Navbar({openWatchlist, watchlistCount} : NavbarProps) {
   return (
       <nav className="bg-[background-color] shadow-sm px-5">
         <div className="flex justify-between items-center">
@@ -13,8 +18,8 @@ export default function Navbar() {
                 <Navlinks text={link.name} path={link.path}/>
             )))}
           </div>
-          <div>
-            <Navlinks text="Watchlist"/>
+          <div onClick={openWatchlist}>
+            <Navlinks text={`Watchlist ${watchlistCount>0 ? `(${watchlistCount})` : '' }`}/>
           </div>
           
         </div>

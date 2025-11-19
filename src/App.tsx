@@ -25,7 +25,10 @@ function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar 
+        openWatchlist={() => setIsWatchlistOpen(true)}
+        watchlistCount={watchlist.length}
+      />
       <Hero />
       <Movies 
         addToWatchlist={addToWatchlist}
