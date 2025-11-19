@@ -7,7 +7,7 @@ type NavbarProps = {
 watchlistCount : number
 }
 
-export default function Navbar({openWatchlist, watchlistCount} : NavbarProps) {
+export default function Navigationbar({openWatchlist, watchlistCount} : NavbarProps) {
   
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 

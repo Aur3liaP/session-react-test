@@ -1,8 +1,9 @@
 import Card from "./Card";
 import { type MoviesType } from "../lib/mockMovies";
 import { useRef } from "react";
+import CarouselButton from "./CarouselButton";
 
-type MoviesProps = {
+type CardContainerProps = {
   movies : MoviesType[]
   titleText : string
   addToWatchlist: (movie: MoviesType) => void;
@@ -10,28 +11,17 @@ type MoviesProps = {
   isInWatchlist: (movieId: number) => boolean;
 };
 
-export default function Movies(props: MoviesProps) {
-  const carouselRef = useRef<HTMLDivElement>(null);
+export default function CardContainer(props: CardContainerProps) {
+  const carouselRef = useRef<HTMLDivElement | null>(null);
 
-  const scrollLeft = () => {
-    carouselRef.current?.scrollBy({ left: -300, behavior: "smooth" });
-  };
 
-  const scrollRight = () => {
-    carouselRef.current?.scrollBy({ left: 300, behavior: "smooth" });
-  };
 
   return (
     <div className="p-6">
       <h2 className="text-white text-3xl py-6">{props.titleText}</h2>
 
       <div className="relative">
-        <button
-          onClick={scrollLeft}
-          className="btn btn-circle absolute left-0 top-1/2 -translate-y-1/2 z-10"
-        >
-          ❮
-        </button>
+        <CarouselButton direction="left" carouselRef={carouselRef} />
 
         <div ref={carouselRef} className=" flex space-x-4 p-4 overflow-hidden">
           {props.movies.map((movie) => (
@@ -46,12 +36,7 @@ export default function Movies(props: MoviesProps) {
           ))}
         </div>
 
-        <button
-          onClick={scrollRight}
-          className="btn btn-circle absolute right-0 top-1/2 -translate-y-1/2 z-10"
-        >
-          ❯
-        </button>
+        <CarouselButton direction="right" carouselRef={carouselRef} />
       </div>
     </div>
   );

@@ -40,7 +40,6 @@ export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInW
               className="checkbox"
               type="checkbox"
               checked={liked}
-              onChange={() => {}}
               aria-label="Like"
             />
             <HeartSvg />

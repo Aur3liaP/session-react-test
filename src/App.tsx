@@ -1,7 +1,7 @@
 import "./App.css";
-import Movies from "./components/Movies";
+import CardContainer from "./components/CardContainer";
 import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
+import Navigationbar from "./components/Navigationbar";
 import { useState } from "react";
 import { mockMovies, type MoviesType } from "./lib/mockMovies";
 import WatchlistPanel from "./components/WatchlistPanel";
@@ -26,19 +26,19 @@ function App() {
 
   return (
     <>
-      <Navbar 
+      <Navigationbar 
         openWatchlist={() => setIsWatchlistOpen(true)}
         watchlistCount={watchlist.length}
       />
       <Hero />
-      <Movies 
+      <CardContainer 
         movies={mockMovies}
         titleText="Nos supers films ✨:"
         addToWatchlist={addToWatchlist}
         removeFromWatchlist={removeFromWatchlist}
         isInWatchlist={isInWatchlist}
       />
-      <Movies 
+      <CardContainer 
         movies={mockMovies}
         titleText="Le top des series du moment 🚀:"
         addToWatchlist={addToWatchlist}
