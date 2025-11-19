@@ -27,15 +27,13 @@ function ScrollToTopButton() {
       {showButton && (
         <div>
           <button
-            className="fixed bottom-4 right-4 z-50"
+            className="fixed bottom-4 right-4 z-50 bg-black/50 p-1 rounded-full shadow-lg"
             onClick={handleScrollToTop}
           >
             <img
               src="/scroll-to-top.svg"
               alt="revenir en haut"
-              width={50}
-              height={50}
-              className=""
+              className="w-10"
             />
           </button>
         </div>

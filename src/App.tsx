@@ -3,7 +3,7 @@ import Movies from "./components/Movies";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import { useState } from "react";
-import { type MoviesType } from "./lib/mockMovies";
+import { mockMovies, type MoviesType } from "./lib/mockMovies";
 import WatchlistPanel from "./components/WatchlistPanel";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 
@@ -32,6 +32,15 @@ function App() {
       />
       <Hero />
       <Movies 
+        movies={mockMovies}
+        titleText="Nos supers films ✨:"
+        addToWatchlist={addToWatchlist}
+        removeFromWatchlist={removeFromWatchlist}
+        isInWatchlist={isInWatchlist}
+      />
+      <Movies 
+        movies={mockMovies}
+        titleText="Le top des series du moment 🚀:"
         addToWatchlist={addToWatchlist}
         removeFromWatchlist={removeFromWatchlist}
         isInWatchlist={isInWatchlist}
