@@ -16,7 +16,9 @@ export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInW
     if(liked) {
       removeFromWatchlist(movie.id)
     }
-    addToWatchlist(movie)
+    else {
+      addToWatchlist(movie)
+    }
   }
 
   return (

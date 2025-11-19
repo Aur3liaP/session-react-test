@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import { useState } from "react";
 import { type MoviesType } from "./lib/mockMovies";
 import WatchlistPanel from "./components/WatchlistPanel";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 
 function App() {
   const [watchlist, setWatchlist] = useState<MoviesType[]>([]);
@@ -43,6 +44,8 @@ function App() {
         removeFromWatchlist={removeFromWatchlist}
       />
       )}
+
+      <ScrollToTopButton/>
     </>
   );
 }

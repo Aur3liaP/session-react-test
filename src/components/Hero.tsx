@@ -1,7 +1,7 @@
 export default function Hero() {
   return (
     <>
-      <div className="relative w-full">
+      <div className="relative w-full mt-10">
         <img
           className="w-full h-full object-cover"
           src="/hero.jpg"
