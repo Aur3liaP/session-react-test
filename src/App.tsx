@@ -4,9 +4,11 @@ import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import { useState } from "react";
 import { type MoviesType } from "./lib/mockMovies";
+import WatchlistPanel from "./components/WatchlistPanel";
 
 function App() {
   const [watchlist, setWatchlist] = useState<MoviesType[]>([]);
+  const [isWatchlistOpen, setIsWatchlistOpen] = useState(false);
 
 
   function addToWatchlist(movie :MoviesType) {
@@ -30,6 +32,14 @@ function App() {
         removeFromWatchlist={removeFromWatchlist}
         isInWatchlist={isInWatchlist}
       />
+
+      {isWatchlistOpen && (
+      <WatchlistPanel 
+        onClose={() => setIsWatchlistOpen(false)}
+        watchlist={watchlist}
+        removeFromWatchlist={removeFromWatchlist}
+      />
+      )}
     </>
   );
 }
