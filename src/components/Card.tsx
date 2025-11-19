@@ -1,17 +1,22 @@
-import { useState } from "react";
-import { type Movies } from "../lib/mockMovies";
+import { type MoviesType } from "../lib/mockMovies";
 import HeartSvg from "./svg/HeartSvg";
 import "./svg/HeartSvg.css";
 
-interface CardProps {
-  movie: Movies;
+type CardProps = {
+  movie: MoviesType;
+  addToWatchlist: (movie: MoviesType) => void;
+  removeFromWatchlist: (movieId: number) => void;
+  isInWatchlist: (movieId: number) => boolean;
 }
 
-export default function Card({ movie }: CardProps) {
-  const [liked, setLiked] = useState<boolean>(false);
+export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardProps) {
+  const liked = isInWatchlist(movie.id)
 
   function handleLikeClick(): void {
-    setLiked(!liked);
+    if(liked) {
+      removeFromWatchlist(movie.id)
+    }
+    addToWatchlist(movie)
   }
 
   return (

@@ -1,4 +1,4 @@
-export interface Movies {
+export interface MoviesType {
     id : number,
     nom : string,
     synopsis : string,
@@ -7,7 +7,7 @@ export interface Movies {
 }
 
 
-export const mockMovies: Movies[] = 
+export const mockMovies: MoviesType[] = 
 [
   {
     "id": 1,
