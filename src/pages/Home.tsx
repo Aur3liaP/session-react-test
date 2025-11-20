@@ -1,5 +1,5 @@
 import { useOutletContext } from "react-router";
-import CardContainer from "../components/CardContainer";
+import CardCarousel from "../components/CardCarousel";
 import Hero from "../components/Hero";
 import type { OutletType } from "../types/OutletType";
 
@@ -10,14 +10,14 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <CardContainer
+      <CardCarousel
         movies={mockMovies}
         titleText="Nos supers films ✨:"
         addToWatchlist={addToWatchlist}
         removeFromWatchlist={removeFromWatchlist}
         isInWatchlist={isInWatchlist}
       />
-      <CardContainer
+      <CardCarousel
         movies={mockMovies}
         titleText="Le top des series du moment 🚀:"
         addToWatchlist={addToWatchlist}

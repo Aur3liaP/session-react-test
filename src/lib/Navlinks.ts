@@ -1,18 +1,18 @@
 export const NavLinks = [
     {
-        name: 'Home',
-        path: '/home'
+        name: "Home",
+        path: "/"
     },
     {
-        name: 'Movies',
-        path: '/movies'
+        name: "Movies",
+        path: "/movies"
     },
     {
-        name: 'Message',
-        path: '/message'
+        name: "Message",
+        path: "/message"
     },
     {
-        name: 'Contact',
-        path: '/contact'
+        name: "Contact",
+        path: "/contact"
     }
 ]
