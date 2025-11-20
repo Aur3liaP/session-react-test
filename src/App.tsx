@@ -5,6 +5,7 @@ import Layout from "./layouts/Layout";
 import Movies from "./pages/Movies";
 import Message from "./pages/Message";
 import Contact from "./pages/Contact";
+import MovieDetails from "./pages/MovieDetails";
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
         <Route path="/movies" element={<Movies/>}/>
         <Route path="/message" element={<Message/>}/>
         <Route path="/contact" element={<Contact/>}/>
+        <Route path="/movies/:id" element={<MovieDetails/>}/>
       </Route>
     </Routes>
 </BrowserRouter>

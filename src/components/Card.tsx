@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { type MoviesType } from "../lib/mockMovies";
 import HeartSvg from "./svg/HeartSvg";
 import "./svg/HeartSvg.css";
@@ -10,9 +11,11 @@ type CardProps = {
 }
 
 export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardProps) {
+  const navigate = useNavigate();
   const liked = isInWatchlist(movie.id)
 
-  function handleLikeClick(): void {
+  function handleLikeClick(event : React.MouseEvent): void {
+    event.stopPropagation();
     if(liked) {
       removeFromWatchlist(movie.id)
     }
@@ -21,9 +24,14 @@ export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInW
     }
   }
 
+  function handleClick() : void{
+    navigate(`/movies/${movie.id}`)
+
+  }
+
   return (
     <>
-      <div className="relative w-50 h-60 overflow-hidden group cursor-pointer">
+      <div onClick={handleClick} className="relative w-50 h-60 overflow-hidden group cursor-pointer">
         <img
           className="w-full h-full object-cover"
           src="/film.webp"
