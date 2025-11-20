@@ -1,8 +1,9 @@
 export default function WorkInProgress() {
   return (
     <div>
-        <h1 className="text-center p-10">Page en cours de construction</h1>
+      <h2 className="text-center text-5xl p-10 text-red-900">Page en cours de construction...</h2>
       <svg
+        className="mx-auto"
         fill="#ffffff"
         version="1.1"
         id="Capa_1"
