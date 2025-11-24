@@ -29,8 +29,8 @@ export default function WatchlistPanel({
             <p className="text-gray-400">Aucun film dans la watchlist</p>
           ) : (
             <div className="space-y-4">
-              {watchlist.map((movie) => (
-                <WatchListCard movie={movie} removeFromWatchlist={removeFromWatchlist} />
+              {watchlist.map((data) => (
+                <WatchListCard data={data} removeFromWatchlist={removeFromWatchlist} />
               ))}
             </div>
           )}

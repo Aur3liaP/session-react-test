@@ -1,30 +1,31 @@
 import type { MoviesType } from "../types/MoviesType";
+import { getImageUrl } from "../utils/getImageUrl";
 
 type WatchListCardProps = {
-  movie: MoviesType;
+  data: MoviesType;
   removeFromWatchlist: (movieId: number) => void;
 };
 
 export default function WatchListCard({
-  movie,
+  data,
   removeFromWatchlist,
 }: WatchListCardProps) {
   return (
     <>
       <div
-        key={movie.id}
+        key={data.id}
         className="flex items-center gap-3 bg-gray-200 p-3 rounded"
       >
         <img
-          src="/film.webp"
-          alt={movie.title}
+          src={getImageUrl(data.poster_path)}
+          alt={data.title}
           className="w-16 h-20 object-cover rounded"
         />
         <div className="flex-1">
-          <h3 className="font-semibold text-black">{movie.title}</h3>
+          <h3 className="font-semibold text-black">{data.title || data.name}</h3>
         </div>
         <button
-          onClick={() => removeFromWatchlist(movie.id)}
+          onClick={() => removeFromWatchlist(data.id)}
           className="text-red-500 hover:font-bold"
         >
           ✕

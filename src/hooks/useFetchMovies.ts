@@ -14,7 +14,6 @@ export function useFetchMovies() {
 
     Promise.all([moviesRequest, seriesRequest])
       .then(([moviesRes, seriesRes]) => {
-        console.log(seriesRes.data.results)
         setMovies(moviesRes.data.results);
         setSeries(seriesRes.data.results);
       })

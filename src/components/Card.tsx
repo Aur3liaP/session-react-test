@@ -3,6 +3,7 @@ import HeartSvg from "./svg/HeartSvg";
 import "./svg/HeartSvg.css";
 import type { MoviesType } from "../types/MoviesType";
 import type { OutletType } from "../types/OutletType";
+import { getImageUrl } from "../utils/getImageUrl";
 
 type CardProps = {
   datas: MoviesType;
@@ -31,11 +32,11 @@ export default function Card({ datas}: CardProps) {
 
   return (
     <>
-      <div onClick={handleClick} className="relative w-50 h-60 overflow-hidden group cursor-pointer">
+      <div onClick={handleClick} className="relative w-50 h-75 overflow-hidden group cursor-pointer">
         <img
           className="w-full h-full object-cover"
-          src="/film.webp"
-          alt="Affiche du film"
+          src={getImageUrl(datas.poster_path)}
+          alt={datas.title}
         />
 
         <button
@@ -57,7 +58,7 @@ export default function Card({ datas}: CardProps) {
 
         <div className="absolute inset-0 bg-black/70 flex items-center justify-center transition-all duration-300 group-hover:translate-y-full">
           <h3 className="text-center text-2xl font-bold">
-            {datas.title}
+            {datas.title || datas.name}
           </h3>
         </div>
       </div>

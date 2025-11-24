@@ -1,6 +1,7 @@
 export type MoviesType = {
   id: number;
-  title: string;
+  title?: string;
+  name?:string;
   overview: string;
   poster_path: string;
   vote_average: number;

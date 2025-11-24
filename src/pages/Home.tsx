@@ -7,6 +7,8 @@ export default function Home() {
   const { movies, series } =
     useOutletContext<OutletType>();
 
+    console.log("les series dans home : " + series)
+
   return (
     <>
       <Hero />
