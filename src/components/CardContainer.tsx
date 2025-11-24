@@ -1,4 +1,3 @@
-
 import type { MoviesType } from "../types/MoviesType";
 import Card from "./Card";
 

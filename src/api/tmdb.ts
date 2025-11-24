@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_TOKEN = import.meta.env.VITE_TMDB_API_TOKEN;
+const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 
 export const tmdb = axios.create({
   baseURL: "https://api.themoviedb.org/3",

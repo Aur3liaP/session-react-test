@@ -6,6 +6,7 @@ export type OutletType = {
   allMedias : MoviesType[],
   loading : boolean,
   error : string | null,
+  loadMore: () => void;
   addToWatchlist: (movie: MoviesType) => void;
   removeFromWatchlist: (movieId: number) => void;
   isInWatchlist: (movieId: number) => boolean;

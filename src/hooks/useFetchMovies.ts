@@ -7,15 +7,23 @@ export function useFetchMovies() {
   const [series, setSeries] = useState<MoviesType[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
-  function fetchData() {
-    const moviesRequest = tmdb.get("/movie/popular?language=fr-FR&page=1");
-    const seriesRequest = tmdb.get("/tv/popular?language=fr-FR&page=1");
+  function fetchData(page : number) {
+
+    const moviesRequest = tmdb.get(`/movie/popular?language=fr-FR&page=${page}`);
+    const seriesRequest = tmdb.get(`/tv/popular?language=fr-FR&page=${page}`);
 
     Promise.all([moviesRequest, seriesRequest])
       .then(([moviesRes, seriesRes]) => {
-        setMovies(moviesRes.data.results);
-        setSeries(seriesRes.data.results);
+        if (page === 1) {
+          setMovies(moviesRes.data.results);
+          setSeries(seriesRes.data.results);
+        } else {
+          setMovies((prev) => [...prev, ...moviesRes.data.results]);
+          setSeries((prev) => [...prev, ...seriesRes.data.results]);
+        }
+        setError(null);
       })
       .catch((err) => {
         console.error(err);
@@ -26,9 +34,15 @@ export function useFetchMovies() {
       });
     }
 
-useEffect(() => {
-    fetchData();
-  }, []);
+  useEffect(() => {
+    fetchData(page);
+  }, [page]);
 
-  return { movies, series, loading, error };
+  function loadMore() {
+    setPage((prev) => prev+1)
+    
+    console.log(page)
+  }
+
+  return { movies, series, loading, error, loadMore };
 }

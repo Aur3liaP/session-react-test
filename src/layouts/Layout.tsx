@@ -7,7 +7,7 @@ import { useFetchMovies } from "../hooks/useFetchMovies";
 import type { MoviesType } from "../types/MoviesType";
 
 export default function Layout() {
-  const { movies, series, loading, error } = useFetchMovies();
+  const { movies, series, loading, error, loadMore } = useFetchMovies();
 
   const [watchlist, setWatchlist] = useState<MoviesType[]>([]);
   const [isWatchlistOpen, setIsWatchlistOpen] = useState(false);
@@ -32,7 +32,7 @@ export default function Layout() {
         openWatchlist={() => setIsWatchlistOpen(true)}
         watchlistCount={watchlist.length}
       />
-      <Outlet context={{movies, series, allMedias, loading, error, addToWatchlist, removeFromWatchlist, isInWatchlist}}/>
+      <Outlet context={{movies, series, allMedias, loading, error, loadMore, addToWatchlist, removeFromWatchlist, isInWatchlist}}/>
       {isWatchlistOpen && (
         <WatchlistPanel
           onClose={() => setIsWatchlistOpen(false)}
