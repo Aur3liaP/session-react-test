@@ -1,4 +1,4 @@
-import type { MoviesType } from "../lib/mockMovies";
+import type { MoviesType } from "../types/MoviesType";
 import WatchListCard from "./WatchListCard";
 
 type WatchlistPanelProps = {

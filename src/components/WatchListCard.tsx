@@ -1,4 +1,4 @@
-import type { MoviesType } from "../lib/mockMovies";
+import type { MoviesType } from "../types/MoviesType";
 
 type WatchListCardProps = {
   movie: MoviesType;
@@ -17,11 +17,11 @@ export default function WatchListCard({
       >
         <img
           src="/film.webp"
-          alt={movie.nom}
+          alt={movie.title}
           className="w-16 h-20 object-cover rounded"
         />
         <div className="flex-1">
-          <h3 className="font-semibold text-black">{movie.nom}</h3>
+          <h3 className="font-semibold text-black">{movie.title}</h3>
         </div>
         <button
           onClick={() => removeFromWatchlist(movie.id)}
