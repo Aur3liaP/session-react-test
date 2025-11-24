@@ -1,23 +1,16 @@
-import type { MoviesType } from "../lib/mockMovies";
+import { useOutletContext } from "react-router";
+import type { OutletType } from "../types/OutletType";
 import Card from "./Card";
 
-type CardContainerProps = {
-  movies: MoviesType[];
-  addToWatchlist: (movie: MoviesType) => void;
-  removeFromWatchlist: (movieId: number) => void;
-  isInWatchlist: (movieId: number) => boolean;
-};
-
-export default function CardContainer({movies, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardContainerProps) {
+export default function CardContainer() {
+  const { movies} =
+    useOutletContext<OutletType>();
   return (
   <div className=" flex flex-wrap justify-center gap-6 p-4">
     {movies && movies.map((movie) => (
       <div key={movie.id} className="">
         <Card
-          movie={movie}
-          addToWatchlist={addToWatchlist}
-          removeFromWatchlist={removeFromWatchlist}
-          isInWatchlist={isInWatchlist}
+          datas={movie}
         />
       </div>
     ))}

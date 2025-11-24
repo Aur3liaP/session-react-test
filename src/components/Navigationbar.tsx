@@ -31,7 +31,9 @@ export default function Navigationbar({openWatchlist, watchlistCount} : NavbarPr
           </a>
           <div className="flex justify-center w-1/3" >
             {NavLinks && NavLinks.map((link => (
+              <div key={link.name}>
                 <Navlinks text={link.name} path={link.path}/>
+              </div>
             )))}
           </div>
           <div onClick={openWatchlist} className=" w-1/3 flex justify-end">

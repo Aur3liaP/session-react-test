@@ -1,31 +1,31 @@
-import { useNavigate } from "react-router";
-import { type MoviesType } from "../lib/mockMovies";
+import { useNavigate, useOutletContext } from "react-router";
 import HeartSvg from "./svg/HeartSvg";
 import "./svg/HeartSvg.css";
+import type { MoviesType } from "../types/MoviesType";
+import type { OutletType } from "../types/OutletType";
 
 type CardProps = {
-  movie: MoviesType;
-  addToWatchlist: (movie: MoviesType) => void;
-  removeFromWatchlist: (movieId: number) => void;
-  isInWatchlist: (movieId: number) => boolean;
+  datas: MoviesType;
 }
 
-export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardProps) {
+export default function Card({ datas}: CardProps) {
+    const { addToWatchlist, removeFromWatchlist, isInWatchlist } =
+    useOutletContext<OutletType>();
   const navigate = useNavigate();
-  const liked = isInWatchlist(movie.id)
+  const liked = isInWatchlist(datas.id)
 
   function handleLikeClick(event : React.MouseEvent): void {
     event.stopPropagation();
     if(liked) {
-      removeFromWatchlist(movie.id)
+      removeFromWatchlist(datas.id)
     }
     else {
-      addToWatchlist(movie)
+      addToWatchlist(datas)
     }
   }
 
   function handleClick() : void{
-    navigate(`/movies/${movie.id}`)
+    navigate(`/movies/${datas.id}`)
 
   }
 
@@ -44,11 +44,12 @@ export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInW
         >
           <div className="heart-container">
             <input
-              id={`checkbox-${movie.id}`}
+              id={`checkbox-${datas.id}`}
               className="checkbox"
               type="checkbox"
               checked={liked}
               aria-label="Like"
+              onChange={() =>{}}
             />
             <HeartSvg />
           </div>
@@ -56,7 +57,7 @@ export default function Card({ movie, addToWatchlist, removeFromWatchlist, isInW
 
         <div className="absolute inset-0 bg-black/70 flex items-center justify-center transition-all duration-300 group-hover:translate-y-full">
           <h3 className="text-center text-2xl font-bold">
-            {movie.nom}
+            {datas.title}
           </h3>
         </div>
       </div>

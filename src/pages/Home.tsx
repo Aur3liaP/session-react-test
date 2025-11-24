@@ -4,25 +4,19 @@ import Hero from "../components/Hero";
 import type { OutletType } from "../types/OutletType";
 
 export default function Home() {
-  const { mockMovies, addToWatchlist, removeFromWatchlist, isInWatchlist } =
+  const { movies, series } =
     useOutletContext<OutletType>();
 
   return (
     <>
       <Hero />
       <CardCarousel
-        movies={mockMovies}
+        datas={movies}
         titleText="Nos supers films ✨:"
-        addToWatchlist={addToWatchlist}
-        removeFromWatchlist={removeFromWatchlist}
-        isInWatchlist={isInWatchlist}
       />
       <CardCarousel
-        movies={mockMovies}
+        datas={series}
         titleText="Le top des series du moment 🚀:"
-        addToWatchlist={addToWatchlist}
-        removeFromWatchlist={removeFromWatchlist}
-        isInWatchlist={isInWatchlist}
       />
     </>
   );

@@ -1,12 +1,14 @@
 import { useState } from "react";
-import type { MoviesType } from "../lib/mockMovies";
 import Navigationbar from "../components/Navigationbar";
 import WatchlistPanel from "../components/WatchlistPanel";
 import ScrollToTopButton from "../components/ScrollToTopButton";
-import { mockMovies } from "../lib/mockMovies";
 import { Outlet } from "react-router";
+import { useFetchMovies } from "../hooks/useFetchMovies";
+import type { MoviesType } from "../types/MoviesType";
 
 export default function Layout() {
+  const { movies, series, loading, error } = useFetchMovies();
+
   const [watchlist, setWatchlist] = useState<MoviesType[]>([]);
   const [isWatchlistOpen, setIsWatchlistOpen] = useState(false);
 
@@ -28,7 +30,7 @@ export default function Layout() {
         openWatchlist={() => setIsWatchlistOpen(true)}
         watchlistCount={watchlist.length}
       />
-      <Outlet context={{mockMovies, addToWatchlist, removeFromWatchlist, isInWatchlist}}/>
+      <Outlet context={{movies, series, loading, error, addToWatchlist, removeFromWatchlist, isInWatchlist}}/>
       {isWatchlistOpen && (
         <WatchlistPanel
           onClose={() => setIsWatchlistOpen(false)}

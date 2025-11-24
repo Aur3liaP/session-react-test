@@ -1,17 +1,14 @@
 import Card from "./Card";
-import { type MoviesType } from "../lib/mockMovies";
 import { useRef } from "react";
 import CarouselButton from "./CarouselButton";
+import type { MoviesType } from "../types/MoviesType";
 
 type CardCarouselProps = {
-  movies : MoviesType[]
+  datas : MoviesType[]
   titleText : string
-  addToWatchlist: (movie: MoviesType) => void;
-  removeFromWatchlist: (movieId: number) => void;
-  isInWatchlist: (movieId: number) => boolean;
 };
 
-export default function CardCarousel({movies, titleText, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardCarouselProps) {
+export default function CardCarousel({datas, titleText} : CardCarouselProps) {
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
   return (
@@ -22,13 +19,10 @@ export default function CardCarousel({movies, titleText, addToWatchlist, removeF
         <CarouselButton direction="left" carouselRef={carouselRef} />
 
         <div ref={carouselRef} className=" flex space-x-4 p-4 overflow-hidden">
-          {movies && movies.map((movie) => (
-            <div key={movie.id} className="">
+          {datas && datas.map((item) => (
+            <div key={item.id} className="">
               <Card
-                movie={movie}
-                addToWatchlist={addToWatchlist}
-                removeFromWatchlist={removeFromWatchlist}
-                isInWatchlist={isInWatchlist}
+                datas={item}
               />
             </div>
           ))}
