@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLinks } from "../lib/Navlinks";
 import Navlinks from "./Navlinks";
+import { Link } from "react-router";
 
 type NavbarProps = {
   openWatchlist: () => void;
@@ -40,6 +41,21 @@ export default function Navigationbar({openWatchlist, watchlistCount} : NavbarPr
             <Navlinks text={`Watchlist ${watchlistCount>0 ? `(${watchlistCount})` : '' }`}/>
           </div>
           
+          <div className="dropdown dropdown-end">
+            <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+              <div className="w-10 rounded-full">
+                <img
+                  alt="Tailwind CSS Navbar component"
+                  src="https://img.daisyui.com/images/profile/demo/yellingcat@192.webp" />
+              </div>
+            </div>
+            <ul
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow text-black">
+              <li><Link to="/login">Login</Link></li>
+              <li><Link to="/register">Register</Link></li>
+            </ul>
+          </div>
+
         </div>
       </nav>
 )
