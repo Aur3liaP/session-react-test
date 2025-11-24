@@ -11,7 +11,7 @@ type CardContainerProps = {
 export default function CardContainer(props: CardContainerProps) {
   return (
   <div className=" flex flex-wrap justify-center gap-6 p-4">
-    {props.movies.map((movie) => (
+    {props.movies && props.movies.map((movie) => (
       <div key={movie.id} className="">
         <Card
           movie={movie}

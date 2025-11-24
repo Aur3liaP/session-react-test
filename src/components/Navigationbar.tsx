@@ -30,7 +30,7 @@ export default function Navigationbar({openWatchlist, watchlistCount} : NavbarPr
             <span className="text-3xl text-red-700 font-bold inline-block hover:animate-spin cursor-pointer">N</span>
           </a>
           <div className="flex justify-center w-1/3" >
-            {NavLinks.map((link => (
+            {NavLinks && NavLinks.map((link => (
                 <Navlinks text={link.name} path={link.path}/>
             )))}
           </div>
