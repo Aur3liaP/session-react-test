@@ -32,7 +32,7 @@ export default function Card({ datas}: CardProps) {
 
   return (
     <>
-      <div onClick={handleClick} className="relative w-50 h-75 overflow-hidden group cursor-pointer">
+      <div onClick={handleClick} className="relative w-55 h-70 overflow-hidden group cursor-pointer">
         <img
           className="w-full h-full object-cover"
           src={getImageUrl(datas.poster_path)}
