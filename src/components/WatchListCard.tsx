@@ -19,7 +19,7 @@ export default function WatchListCard({
         <img
           src={getImageUrl(data.poster_path)}
           alt={data.title}
-          className="w-16 h-20 object-cover rounded"
+          className="w-16 h-25 object-cover rounded"
         />
         <div className="flex-1">
           <h3 className="font-semibold text-black">{data.title || data.name}</h3>
