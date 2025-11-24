@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Home from "./pages/Home";
 import Layout from "./layouts/Layout";
 import Medias from "./pages/Medias";
-import MovieDetails from "./pages/MovieDetails";
+import MediaDetails from "./pages/MediaDetails";
 import WorkInProgress from "./components/WorkInProgress";
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
       <Route path="/" element={<Layout/>}>
         <Route index element={<Home/>}/>
         <Route path="/medias" element={<Medias/>}/>
-        <Route path="/movies/:id" element={<MovieDetails/>}/>
+        <Route path="/movies/:id" element={<MediaDetails/>}/>
         <Route path="*" element={<WorkInProgress/>}/>
       </Route>
     </Routes>

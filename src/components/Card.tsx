@@ -27,12 +27,12 @@ export default function Card({ datas}: CardProps) {
 
   function handleClick() : void{
     navigate(`/movies/${datas.id}`)
-
+    window.scrollTo(0, 0);
   }
 
   return (
     <>
-      <div onClick={handleClick} className="relative w-55 h-70 overflow-hidden group cursor-pointer">
+      <div onClick={handleClick} className="relative w-55 h-full overflow-hidden group cursor-pointer">
         <img
           className="w-full h-full object-cover"
           src={getImageUrl(datas.poster_path)}
