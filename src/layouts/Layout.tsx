@@ -24,13 +24,15 @@ export default function Layout() {
     return watchlist.some((m) => m.id === movieId);
   }
 
+  const allMedias = [...movies, ...series];
+
   return (
     <>
       <Navigationbar
         openWatchlist={() => setIsWatchlistOpen(true)}
         watchlistCount={watchlist.length}
       />
-      <Outlet context={{movies, series, loading, error, addToWatchlist, removeFromWatchlist, isInWatchlist}}/>
+      <Outlet context={{movies, series, allMedias, loading, error, addToWatchlist, removeFromWatchlist, isInWatchlist}}/>
       {isWatchlistOpen && (
         <WatchlistPanel
           onClose={() => setIsWatchlistOpen(false)}

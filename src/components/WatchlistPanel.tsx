@@ -1,6 +1,7 @@
 import type { MoviesType } from "../types/MoviesType";
 import WatchListCard from "./WatchListCard";
 
+
 type WatchlistPanelProps = {
   onClose: () => void;
   watchlist: MoviesType[];

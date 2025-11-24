@@ -1,16 +1,19 @@
-import { useOutletContext } from "react-router";
-import type { OutletType } from "../types/OutletType";
+
+import type { MoviesType } from "../types/MoviesType";
 import Card from "./Card";
 
-export default function CardContainer() {
-  const { movies} =
-    useOutletContext<OutletType>();
+type CardContainerProps = {
+  datas : MoviesType[]
+};
+
+export default function CardContainer({datas} : CardContainerProps) {
+
   return (
   <div className=" flex flex-wrap justify-center gap-6 p-4">
-    {movies && movies.map((movie) => (
-      <div key={movie.id} className="">
+    {datas && datas.map((data) => (
+      <div key={data.id} className="">
         <Card
-          datas={movie}
+          datas={data}
         />
       </div>
     ))}

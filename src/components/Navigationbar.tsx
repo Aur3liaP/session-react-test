@@ -26,17 +26,17 @@ export default function Navigationbar({openWatchlist, watchlistCount} : NavbarPr
       }`}
         >
         <div className="flex justify-between items-center">
-          <a className="cursor-pointer w-1/3">
+          <a className="cursor-pointer w-1/5">
             <span className="text-3xl text-red-700 font-bold inline-block hover:animate-spin cursor-pointer">N</span>
           </a>
-          <div className="flex justify-center w-1/3" >
+          <div className="flex justify-center w-3/5" >
             {NavLinks && NavLinks.map((link => (
               <div key={link.name}>
                 <Navlinks text={link.name} path={link.path}/>
               </div>
             )))}
           </div>
-          <div onClick={openWatchlist} className=" w-1/3 flex justify-end">
+          <div onClick={openWatchlist} className=" w-1/5 flex justify-end">
             <Navlinks text={`Watchlist ${watchlistCount>0 ? `(${watchlistCount})` : '' }`}/>
           </div>
           

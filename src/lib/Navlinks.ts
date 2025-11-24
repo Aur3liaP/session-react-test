@@ -4,8 +4,8 @@ export const NavLinks = [
         path: "/"
     },
     {
-        name: "Movies",
-        path: "/movies"
+        name: "Movies & Series",
+        path: "/medias"
     },
     {
         name: "Message",
