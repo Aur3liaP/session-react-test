@@ -11,24 +11,24 @@ type CardCarouselProps = {
   isInWatchlist: (movieId: number) => boolean;
 };
 
-export default function CardCarousel(props: CardCarouselProps) {
+export default function CardCarousel({movies, titleText, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardCarouselProps) {
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <div className="p-6">
-      <h2 className="text-white text-3xl py-6">{props.titleText}</h2>
+      <h2 className="text-white text-3xl py-6">{titleText}</h2>
 
       <div className="relative">
         <CarouselButton direction="left" carouselRef={carouselRef} />
 
         <div ref={carouselRef} className=" flex space-x-4 p-4 overflow-hidden">
-          {props.movies.map((movie) => (
+          {movies && movies.map((movie) => (
             <div key={movie.id} className="">
               <Card
                 movie={movie}
-                addToWatchlist={props.addToWatchlist}
-                removeFromWatchlist={props.removeFromWatchlist}
-                isInWatchlist={props.isInWatchlist}
+                addToWatchlist={addToWatchlist}
+                removeFromWatchlist={removeFromWatchlist}
+                isInWatchlist={isInWatchlist}
               />
             </div>
           ))}

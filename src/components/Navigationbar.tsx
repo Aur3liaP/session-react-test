@@ -4,7 +4,7 @@ import Navlinks from "./Navlinks";
 
 type NavbarProps = {
   openWatchlist: () => void;
-watchlistCount : number
+  watchlistCount : number
 }
 
 export default function Navigationbar({openWatchlist, watchlistCount} : NavbarProps) {

@@ -8,16 +8,16 @@ type CardContainerProps = {
   isInWatchlist: (movieId: number) => boolean;
 };
 
-export default function CardContainer(props: CardContainerProps) {
+export default function CardContainer({movies, addToWatchlist, removeFromWatchlist, isInWatchlist}: CardContainerProps) {
   return (
   <div className=" flex flex-wrap justify-center gap-6 p-4">
-    {props.movies && props.movies.map((movie) => (
+    {movies && movies.map((movie) => (
       <div key={movie.id} className="">
         <Card
           movie={movie}
-          addToWatchlist={props.addToWatchlist}
-          removeFromWatchlist={props.removeFromWatchlist}
-          isInWatchlist={props.isInWatchlist}
+          addToWatchlist={addToWatchlist}
+          removeFromWatchlist={removeFromWatchlist}
+          isInWatchlist={isInWatchlist}
         />
       </div>
     ))}
