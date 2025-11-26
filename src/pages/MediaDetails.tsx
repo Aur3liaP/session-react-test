@@ -1,10 +1,11 @@
-import { useOutletContext, useParams } from "react-router";
-import type { OutletType } from "../types/OutletType";
+import {  useParams } from "react-router";
 import type { MoviesType } from "../types/MoviesType";
 import { getImageUrl } from "../utils/getImageUrl";
+import { useContext } from "react";
+import MediaContext from "../context/MediaProvider";
 
 export default function MediaDetails() {
-  const { allMedias } = useOutletContext<OutletType>();
+  const {allMedias} = useContext(MediaContext);
   const { id } = useParams();
   const data: MoviesType | undefined = allMedias.find(
     (item) => item.id == Number(id)
@@ -28,7 +29,7 @@ export default function MediaDetails() {
         <div className="flex flex-col md:flex-row gap-6">
           <div className="w-full md:w-1/3">
             <img
-              className="w-full h-auto rounded-md shadow-lg object-cover"
+              className="w-full max-w-100 h-auto rounded-md shadow-lg object-cover mx-auto"
               src={getImageUrl(data.poster_path)}
               alt={data.title}
             />

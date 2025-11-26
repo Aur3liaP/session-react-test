@@ -1,14 +1,11 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { NavLinks } from "../lib/Navlinks";
 import Navlinks from "./Navlinks";
 import { Link } from "react-router";
+import WatchlistContext from "../context/WatchlistProvider";
 
-type NavbarProps = {
-  openWatchlist: () => void;
-  watchlistCount : number
-}
-
-export default function Navigationbar({openWatchlist, watchlistCount} : NavbarProps) {
+export default function Navigationbar() {
+  const {setIsWatchlistOpen, watchlistCount} = useContext(WatchlistContext);
   
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
@@ -37,7 +34,7 @@ export default function Navigationbar({openWatchlist, watchlistCount} : NavbarPr
               </div>
             )))}
           </div>
-          <div onClick={openWatchlist} className=" w-1/5 flex justify-end">
+          <div onClick={() => setIsWatchlistOpen(true)} className=" w-1/5 flex justify-end">
             <Navlinks text={`Watchlist ${watchlistCount>0 ? `(${watchlistCount})` : '' }`}/>
           </div>
           

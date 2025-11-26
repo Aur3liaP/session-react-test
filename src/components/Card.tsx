@@ -1,17 +1,18 @@
-import { useNavigate, useOutletContext } from "react-router";
+import { useNavigate } from "react-router";
 import HeartSvg from "./svg/HeartSvg";
 import "./svg/HeartSvg.css";
 import type { MoviesType } from "../types/MoviesType";
-import type { OutletType } from "../types/OutletType";
 import { getImageUrl } from "../utils/getImageUrl";
+import WatchlistContext from "../context/WatchlistProvider";
+import { useContext } from "react";
 
 type CardProps = {
   datas: MoviesType;
 }
 
 export default function Card({ datas}: CardProps) {
-    const { addToWatchlist, removeFromWatchlist, isInWatchlist } =
-    useOutletContext<OutletType>();
+  const {addToWatchlist, isInWatchlist, removeFromWatchlist} = useContext(WatchlistContext);
+
   const navigate = useNavigate();
   const liked = isInWatchlist(datas.id)
 
@@ -56,7 +57,7 @@ export default function Card({ datas}: CardProps) {
           </div>
         </button>
 
-        <div className="absolute inset-0 bg-black/70 flex items-center justify-center transition-all duration-300 group-hover:translate-y-full">
+        <div className="absolute inset-0 bg-black/70 flex items-center justify-center transition-all duration-300 translate-y-full group-hover:translate-y-0">
           <h3 className="text-center text-2xl font-bold">
             {datas.title || datas.name}
           </h3>

@@ -1,11 +1,10 @@
-import { useOutletContext } from "react-router";
 import CardCarousel from "../components/CardCarousel";
 import Hero from "../components/Hero";
-import type { OutletType } from "../types/OutletType";
+import MediaContext from "../context/MediaProvider";
+import { useContext } from "react";
 
 export default function Home() {
-  const { movies, series } =
-    useOutletContext<OutletType>();
+    const {movies, series} = useContext(MediaContext);
 
     console.log("les series dans home : " + series)
 
