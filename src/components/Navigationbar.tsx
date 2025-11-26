@@ -27,7 +27,7 @@ export default function Navigationbar() {
           <a className="cursor-pointer w-1/5">
             <span className="text-3xl text-red-700 font-bold inline-block hover:animate-spin cursor-pointer">N</span>
           </a>
-          <div className="flex justify-center w-3/5" >
+          <div className="flex justify-center items-center w-3/5" >
             {NavLinks && NavLinks.map((link => (
               <div key={link.name}>
                 <Navlinks text={link.name} path={link.path}/>
