@@ -16,10 +16,14 @@ const CounterContext = createContext<IContext>({
 })
 
 export function CounterProvider({children}: ICounterContext) {
-    const [counter, setCounter] = useState<number>(0)
+    const [counter, setCounter] = useState<number>(() => {
+        const savedCounter = localStorage.getItem('counter');
+        return savedCounter !== null ? Number(JSON.parse(savedCounter)) : 0;
+    });
 
     function increment() {
         setCounter(counter + 1)
+        localStorage.setItem('counter', JSON.stringify(counter + 1))
     }
 
   return (
