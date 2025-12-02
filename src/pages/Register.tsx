@@ -1,9 +1,16 @@
 import { useForm, useWatch } from "react-hook-form";
 import { useNavigate } from "react-router";
+import {useMutation} from '@tanstack/react-query'
+
 type FormData = {
   password: string;
   email: string;
   confirmPassword: string;
+};
+
+type ResponseType = {
+  body : FormData,
+  status : number
 };
 
 export default function Register() {
@@ -35,14 +42,38 @@ const navigate = useNavigate()
   const hasSpecial = /[^A-Za-z0-9]/.test(password);
   const identicalPassword = password != "" && password === confirmPassword;
 
+  async function registerUser(body :FormData) {
+    try {
+      console.log(body)
+      return {status :201, body} //mettre fetch ici
+    } catch (error) {
+      console.log(error)
+      return {status: 500, body}
+    }
+  }
+
+  // methods PUT, PATCH, POST ...
+  const addUser = useMutation({
+    mutationFn: (body : FormData) => registerUser(body),
+    mutationKey: ["register user"],
+    onError: () => {
+      
+      console.log("ça marche paaas")
+    },
+    onSuccess: (responseFromServer: ResponseType) => {
+      if(responseFromServer.status === 201) {
+        navigate("/login")
+      }
+    }
+  })
+
   function handleClick(datas :FormData) {
     if (identicalPassword) {
-      navigate("/login")
       console.log("datas envoyées : " + datas)
     } else {
       console.log("ça marche paaas")
     }
-    // send http request
+    addUser.mutate(datas)  // send http request
     // response serveur
     // if ok =< redirection signin
     // else -> alert (ex : email exist already)

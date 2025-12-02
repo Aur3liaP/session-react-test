@@ -1,42 +1,44 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { MoviesType } from "../types/MoviesType";
 import { tmdb } from "../api/tmdb";
+import {useQuery} from '@tanstack/react-query'
 
 export function useFetchMovies() {
   const [movies, setMovies] = useState<MoviesType[]>([]);
   const [series, setSeries] = useState<MoviesType[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
 
-  function fetchData(page : number) {
+  
+  const {data, isError, isLoading, refetch} = useQuery({
+    staleTime: 10000, // Relancer la requête toutes les ms
+    enabled: true, // la requête part à la naissance du composant comme avec useEffect - si false utiliser onClick={() => refetch()}
+    queryKey: ["medias", page], //nom donné à la requête - visible dans devtool
+    queryFn: () => fetchData(page)  //fonction de fetch 
+  })
 
-    const moviesRequest = tmdb.get(`/movie/popular?language=fr-FR&page=${page}`);
-    const seriesRequest = tmdb.get(`/tv/popular?language=fr-FR&page=${page}`);
+  async function fetchData(page: number) {
+const [moviesRes, seriesRes] = await Promise.all([
+      tmdb.get(`/movie/popular?language=fr-FR&page=${page}`),
+      tmdb.get(`/tv/popular?language=fr-FR&page=${page}`)
+    ]);
+    
+    const newData = {
+      movies: moviesRes.data.results as MoviesType[],
+      series: seriesRes.data.results as MoviesType[]
+    };
 
-    Promise.all([moviesRequest, seriesRequest])
-      .then(([moviesRes, seriesRes]) => {
-        if (page === 1) {
-          setMovies(moviesRes.data.results);
-          setSeries(seriesRes.data.results);
-        } else {
-          setMovies((prev) => [...prev, ...moviesRes.data.results]);
-          setSeries((prev) => [...prev, ...seriesRes.data.results]);
-        }
-        setError(null);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError("Impossible de récupérer les données TMDB.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    // Accumulation ici
+    if (page === 1) {
+      setMovies(newData.movies);
+      setSeries(newData.series);
+    } else {
+      setMovies((prev) => [...prev, ...newData.movies]);
+      setSeries((prev) => [...prev, ...newData.series]);
     }
 
-  useEffect(() => {
-    fetchData(page);
-  }, [page]);
+    return newData;
+  }
+
 
   function loadMore() {
     setPage((prev) => prev+1)
@@ -44,5 +46,5 @@ export function useFetchMovies() {
     console.log(page)
   }
 
-  return { movies, series, loading, error, loadMore };
+  return { movies, series, loading:isLoading, error:isError, loadMore, data, refetch };
 }
