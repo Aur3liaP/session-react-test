@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import { WatchlistProvider } from "./context/WatchlistProvider";
 import { MediaProvider } from "./context/MediaProvider";
+import AuthLayout from "./layouts/AuthLayout";
 
 function App() {
   return (
@@ -17,10 +18,15 @@ function App() {
       <WatchlistProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="/medias" element={<Medias />} />
-              <Route path="/movies/:id" element={<MediaDetails />} />
+
+            <Route element={<Layout />}>
+
+              <Route path="/" element={<AuthLayout />}>
+                <Route index element={<Home />} />
+                <Route path="medias" element={<Medias />} />
+                <Route path="movies/:id" element={<MediaDetails />} />
+              </Route>
+
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
 
