@@ -1,11 +1,11 @@
-import {  useParams } from "react-router";
+import { useParams } from "react-router";
 import type { MoviesType } from "../types/MoviesType";
 import { getImageUrl } from "../utils/getImageUrl";
 import { useContext } from "react";
-import MediaContext from "../context/MediaProvider";
+import MediaContext from "../services/context/MediaProvider";
 
 export default function MediaDetails() {
-  const {allMedias} = useContext(MediaContext);
+  const { allMedias } = useContext(MediaContext);
   const { id } = useParams();
   const data: MoviesType | undefined = allMedias.find(
     (item) => item.id == Number(id)

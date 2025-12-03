@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { MoviesType } from "../types/MoviesType";
-import { tmdb } from "../api/tmdb";
+import { tmdb } from "../services/api/tmdb";
 import {useQuery} from '@tanstack/react-query'
 
 export function useFetchMovies() {

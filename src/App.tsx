@@ -7,42 +7,38 @@ import MediaDetails from "./pages/MediaDetails";
 import WorkInProgress from "./components/WorkInProgress";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import { WatchlistProvider } from "./context/WatchlistProvider";
-import { MediaProvider } from "./context/MediaProvider";
+import { WatchlistProvider } from "./services/context/WatchlistProvider";
+import { MediaProvider } from "./services/context/MediaProvider";
 import AuthLayout from "./layouts/AuthLayout";
-import {
-  QueryClient,
-  QueryClientProvider,
-} from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 function App() {
   return (
     <>
-<QueryClientProvider client={queryClient}>
-    <MediaProvider>
-      <WatchlistProvider>
-        <BrowserRouter>
-            <Routes>
+      <QueryClientProvider client={queryClient}>
+        <MediaProvider>
+          <WatchlistProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route path="/" element={<AuthLayout />}>
+                    <Route index element={<Home />} />
+                    <Route path="medias" element={<Medias />} />
+                    <Route path="movies/:id" element={<MediaDetails />} />
+                  </Route>
 
-              <Route element={<Layout />}>
-                <Route path="/" element={<AuthLayout />}>
-                  <Route index element={<Home />} />
-                  <Route path="medias" element={<Medias />} />
-                  <Route path="movies/:id" element={<MediaDetails />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
+
+                  <Route path="*" element={<WorkInProgress />} />
                 </Route>
-
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-
-                <Route path="*" element={<WorkInProgress />} />
-              </Route>
-            </Routes>
-        </BrowserRouter>
-      </WatchlistProvider>
-    </MediaProvider>
-</QueryClientProvider>
+              </Routes>
+            </BrowserRouter>
+          </WatchlistProvider>
+        </MediaProvider>
+      </QueryClientProvider>
     </>
   );
 }

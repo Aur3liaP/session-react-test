@@ -1,6 +1,6 @@
 import { createContext, type ReactNode } from "react";
-import type { MoviesType } from "../types/MoviesType";
-import { useFetchMovies } from "../hooks/useFetchMovies";
+import type { MoviesType } from "../../types/MoviesType";
+import { useFetchMovies } from "../../hooks/useFetchMovies";
 
 interface IMediaContext {
   children: ReactNode;

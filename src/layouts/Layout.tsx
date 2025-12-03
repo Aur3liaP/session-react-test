@@ -1,20 +1,17 @@
-import { useContext } from "react";
 import Navigationbar from "../components/Navigationbar";
 import WatchlistPanel from "../components/WatchlistPanel";
 import ScrollToTopButton from "../components/ScrollToTopButton";
 import { Outlet } from "react-router";
-import WatchlistContext from "../context/WatchlistProvider";
+import { useWatchlistStore } from "../services/stores/watchlistStore";
 
 export default function Layout() {
-  const {isWatchlistOpen } = useContext(WatchlistContext);
+  const {isWatchlistOpen} = useWatchlistStore()
 
   return (
     <>
-      <Navigationbar/>
-      <Outlet/>
-      {isWatchlistOpen && (
-        <WatchlistPanel/>
-      )}
+      <Navigationbar />
+      <Outlet />
+      {isWatchlistOpen && <WatchlistPanel />}
 
       <ScrollToTopButton />
     </>

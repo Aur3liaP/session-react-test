@@ -3,37 +3,39 @@ import HeartSvg from "./svg/HeartSvg";
 import "./svg/HeartSvg.css";
 import type { MoviesType } from "../types/MoviesType";
 import { getImageUrl } from "../utils/getImageUrl";
-import WatchlistContext from "../context/WatchlistProvider";
-import { useContext } from "react";
+import { useWatchlistStore } from "../services/stores/watchlistStore";
 
 type CardProps = {
   datas: MoviesType;
-}
+};
 
-export default function Card({ datas}: CardProps) {
-  const {addToWatchlist, isInWatchlist, removeFromWatchlist} = useContext(WatchlistContext);
+export default function Card({ datas }: CardProps) {
+  const {addToWatchlist, isInWatchlist, removeFromWatchlist} = useWatchlistStore()
 
   const navigate = useNavigate();
-  const liked = isInWatchlist(datas.id)
+  const liked = isInWatchlist(datas.id);
 
-  function handleLikeClick(event : React.MouseEvent): void {
+  function handleLikeClick(event: React.MouseEvent): void {
     event.stopPropagation();
-    if(liked) {
-      removeFromWatchlist(datas.id)
-    }
-    else {
-      addToWatchlist(datas)
+    if (liked) {
+      removeFromWatchlist(datas.id);
+    } else {
+      addToWatchlist(datas);
+      console.log("watchlist " , datas)
     }
   }
 
-  function handleClick() : void{
-    navigate(`/movies/${datas.id}`)
+  function handleClick(): void {
+    navigate(`/movies/${datas.id}`);
     window.scrollTo(0, 0);
   }
 
   return (
     <>
-      <div onClick={handleClick} className="relative w-55 h-full overflow-hidden group cursor-pointer">
+      <div
+        onClick={handleClick}
+        className="relative w-55 h-full overflow-hidden group cursor-pointer"
+      >
         <img
           className="w-full h-full object-cover"
           src={getImageUrl(datas.poster_path)}
@@ -51,7 +53,7 @@ export default function Card({ datas}: CardProps) {
               type="checkbox"
               checked={liked}
               aria-label="Like"
-              onChange={() =>{}}
+              onChange={() => {}}
             />
             <HeartSvg />
           </div>
