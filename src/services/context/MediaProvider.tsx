@@ -11,7 +11,7 @@ interface IContext {
   series: MoviesType[];
   allMedias: MoviesType[];
   loading: boolean;
-  error: string | null;
+  error: boolean;
   loadMore: () => void;
 }
 
@@ -20,7 +20,7 @@ const MediaContext = createContext<IContext>({
   series: [],
   allMedias: [],
   loading: true,
-  error: "",
+  error: false,
   loadMore: () => {},
 });
 
